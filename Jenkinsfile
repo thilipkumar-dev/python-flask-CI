@@ -1,17 +1,28 @@
+
 pipeline {
     agent any
+
+    environment {
+        PYTHON = 'C:\\Users\\Thilipkumar\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe'
+    }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading Python project from GitHub'
+                echo 'GitHub repository downloaded successfully'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                bat '"%PYTHON%" --version'
             }
         }
 
         stage('Create Virtual Environment') {
             steps {
-                bat 'python -m venv .venv'
+                bat '"%PYTHON%" -m venv .venv'
             }
         }
 
